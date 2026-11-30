@@ -88,3 +88,4 @@
 2026-11-12T19:56Z | v9.9 | step 290/292 | v9.9: Claude injury verdicts now apply only to the week they were made for (fixes players stuck on OUT)
 2026-11-12T19:58Z | v10.0 | step 290/292 | v10.0: Claude injury verdicts apply only to the week they were made for (fixes Jaylen Warren stuck on OUT)
 2026-11-30T01:42Z | v10.1 | step 290/292 | Washington D/ST (and every ESPN WSH game) now reads as WAS: final games score the defense instead of 'yet to play'; current week reopened once to re-sync
+2026-11-30T01:43Z | v10.2 | step 290/292 | Washington D/ST (and every ESPN WSH game) now reads as WAS: final games score the defense instead of 'yet to play'; current week reopened once to re-sync

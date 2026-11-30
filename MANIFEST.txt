@@ -127,8 +127,8 @@ WORKLOG.md
 SESSIONLOG.md
 WAITING.md
 AGENTS.md
-releases/FFTracker-v9.7.apk
 releases/FFTracker-v9.8.apk
 releases/FFTracker-v10.0.apk
 tools/prewarm.sh
 tools/test_teamabbr.js
+releases/FFTracker-v10.2.apk
