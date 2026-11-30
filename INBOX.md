@@ -1037,3 +1037,10 @@ Separately, without saving anything to the repo or changing anything, research a
 ```
 For some reason the player on my roster jaylen Warren seems permanently stuck on out status, even though he isn't out 
 ```
+
+## 2026-11-30T01:33:45Z
+```
+I have Washington defense. It says they haven't played yet but the game is final and there should be points scored
+
+(Vigilant Lite message f28b. When you have completely finished and written your final answer, end it with the line [done f28b].)
+```
