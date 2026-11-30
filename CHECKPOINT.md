@@ -1,12 +1,12 @@
-# CHECKPOINT 68 — read me first, then TASKS.md
+# CHECKPOINT 61 — read me first, then TASKS.md
 
-**Written:** 2026-11-12T20:00:24Z · **version:** 10.0 · **tests:** all 35 suites green
+**Written:** 2026-11-30T01:37:52Z · **version:** 10.0 · **tests:** all 36 suites green
 
 ## Just done
-shipped v10.0 (Warren OUT fix); publish-release dispatched for 10.0
+fixed Washington D/ST 'yet to play': ESPN WSH vs league WAS abbreviation (espn.js teamAbbr) + one-time reopen of current week (store.js abbrFix1); test_teamabbr.js
 
 ## Do this next
-verify Release v10.0 has the APK asset; Tj verifies Warren no longer O on phone
+ship v10.1 + publish Release, tell Tj to hit Sync week for earlier weeks if Washington D/ST was rostered then
 
 ## How to resume, exactly
 Open this GitHub repo in a Claude Code session on ANY of the three
@@ -23,10 +23,10 @@ request in his own words and `git log` carries every step already taken.
 
 ## Uncommitted right now
      M CHECKPOINT.md
-     M TASKS.md
 
 ## Last ten checkpoints
 ```
+  b52c7ac ckpt 68: shipped v10.0 (Warren OUT fix); publish-release dispatched for 10.0
   64e5e82 ship v10.0: v10.0: Claude injury verdicts apply only to the week they were made for (fix
   343c3c7 ship v9.9: v9.9: Claude injury verdicts now apply only to the week they were made for (f
   731b069 ckpt 60: ship: v9.9: Claude injury verdicts now apply only to the week they were made fo
@@ -36,8 +36,7 @@ request in his own words and `git log` carries every step already taken.
   19fc7ad ship v9.7: v9.7: league restore offer now appears even if a week is already synced; card
   faad4e4 ckpt 85: ship: v9.7: league restore offer now appears even if a week is already synced; 
   2300495 ckpt 78: v9.6 shipped + Release verified: league restore from RTSports capsules/schedule
-  c043c73 ship v9.6: v9.5: restore league from the league site's capsules + schedule (rosters, sta
 ```
 
-(1 automatic checkpoint(s) since the last deliberate one — the
+(12 automatic checkpoint(s) since the last deliberate one — the
 session was still mid-step. `git diff` against it shows what changed.)
