@@ -227,6 +227,16 @@
         S.settings[k] = d[k];
       }
     }
+    /* v10.1 (2026-11-30): ESPN's 'WSH' never matched the league's 'WAS', so a
+       rostered Washington D/ST got no line from any sync — and a week already
+       stored "synced, final" is never fetched again. Once per save, reopen the
+       current week so the closing sync re-reads it with the fixed abbreviation
+       (earlier weeks: Data tab -> Sync week). */
+    if (!S.settings.abbrFix1) {
+      S.settings.abbrFix1 = 1;
+      var cwm = S.weekMeta && S.weekMeta[String(S.settings.currentWeek || 0)];
+      if (cwm && cwm.synced) cwm.synced = false;
+    }
     /* v4.7: nothing to configure any more — the scoring rules are fixed at
        load and cannot be changed at runtime, which is what makes score()'s
        memo safe. A stale `individualReturnTD` key on an old save is inert. */
