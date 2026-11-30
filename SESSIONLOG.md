@@ -7,13 +7,15 @@ usage cap mid-ANALYSIS (no file edited yet) still leaves its findings on
 GitHub. Thinking and user messages are not copied; credentials and emails are
 redacted. Deliberate notes live in WORKLOG.md; the plan lives in TASKS.md.
 
-## session d0bc1831 · branch claude/high-effort-task-vfal0u · log from 2026-11-30T01:33:55.615Z · last tool 2026-11-30T01:33:56.688Z · updated 2026-11-30T01:33:56Z
+## session d0bc1831 · branch claude/high-effort-task-vfal0u · log from 2026-11-30T01:33:55.615Z · last tool 2026-11-30T01:35:02.624Z · updated 2026-11-30T01:35:02Z
 
 Claude's messages, oldest first:
 
 - [01:33] I'll look at the interrupted change and how the app decides a defense "hasn't played".
+- [01:34] Checking how the app marks a defense as having played, since that drives the "yet to play" label.
+- [01:34] Roster code uses `WAS`, but ESPN box scores say `WSH`. I'm checking whether any layer translates between them.
 
-Last 1 tool calls: 01:33 Bash git status --short | head; git log --oneline | head -5; cat tools/prew
+Last 19 tool calls: 01:33 Bash git status --short | head; git log --oneline | head -5; cat tools/prew · 01:34 Bash grep -n "prewarm\|tools/resume.sh" MANIFEST* 2>/dev/null | head; ls; g · 01:34 Bash echo "tools/prewarm.sh" >> MANIFEST.txt; sed -n 285,330p app/assets/st · 01:34 Bash grep -n -i "hasn\|not started\|not yet\|didn.t play\|no game\|pending" · 01:34 Bash sed -n 1660,1830p app/assets/ui.js · 01:34 Bash grep -n "played" app/assets/store.js | head -60 · 01:34 Bash grep -n "played" app/assets/espn.js app/assets/ui.js | grep -i "dst\|d · 01:34 Bash sed -n 5100,5230p app/assets/ui.js · 01:34 Bash sed -n 5230,5330p app/assets/ui.js · 01:34 Bash grep -n "'WAS'\|\"WAS\"\|'WSH'\|\"WSH\"\|WSH" app/assets/*.js data_ros · 01:34 Bash grep -n "WSH\|WAS" app/assets/espn.js app/assets/schedule.js app/asset · 01:34 Bash python3 - <<'E' import json,re d=json.load(open('data_rosters.json'))  · 01:34 Bash grep -n -i "wsh\|canonTeam\|normTeam\|teamAlias\|ALIAS" app/assets/*.j · 01:34 Bash sed -n 55,100p app/assets/schedule.js; grep -rn "WSH\|'WAS'" tools/tes · 01:34 Bash grep -n "abbreviation" app/assets/*.js | grep -v "leaguesnap\|players. · 01:34 Bash sed -n 325,342p app/assets/espn.js; sed -n 575,600p app/assets/espn.js · 01:34 Bash bash tools/note.sh "Washington DEF 'hasn't played': ESPN scoreboard/bo · 01:34 Bash python3 - <<'E' p='app/assets/espn.js' s=open(p).read() s=s.replace("" · 01:35 Bash sed -n 1515,1560p app/assets/ui.js; grep -n "gameStats" tools/test_syn
 
 ## session edcbfd0d · branch ccr-94d43faa-xk19pg · log from 2026-11-12T19:50:16.794Z · last tool 2026-11-12T20:00:35.450Z · updated 2026-11-12T20:00:43Z
 
