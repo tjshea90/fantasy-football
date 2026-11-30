@@ -12,3 +12,4 @@ LADDER.md, its lines here go with it.
 - 2026-11-12T19:50Z · ccr-94d43faa-xk19pg — Jaylen Warren stuck OUT: ESPN injury feed says Active (checked live 2026-11-12), so health() is clean; the O badge must come from the Claude verdict cache (recommend.js:839 ai.willPlay===false/status out) — checking aiCache staleness in recommend.js/ai.js
 - 2026-11-12T19:56Z · ccr-94d43faa-xk19pg — v9.9 shipped; publish-release.yml dispatched for 9.9 — verify release asset then send Tj link
 - 2026-11-30T01:34Z · claude/high-effort-task-vfal0u — Washington DEF 'hasn't played': ESPN scoreboard/box score abbreviation is WSH but app/rosters use WAS; DEF match key 'DEF:'+abbr never hits (ui.js ~5238). Fix: normalize ESPN abbr in espn.js (scoreboard l230, box l510/585) + test.
+- 2026-11-30T01:44Z · claude/high-effort-task-vfal0u — v10.2 shipped (Washington WSH->WAS fix); publish-release.yml dispatched for 10.2 — verify release asset then send Tj link
