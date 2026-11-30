@@ -202,6 +202,17 @@
      per distinct string. The table is dropped wholesale if it ever grows
      past NORM_CAP, so it cannot leak across a long session. */
   var NORM_CAP = 20000, normMemo = Object.create(null), normMemoN = 0;
+  /* ESPN's team abbreviations differ from the league's / the bundled player
+     database's for Washington (ESPN 'WSH', league 'WAS'). Every abbreviation
+     read off a scoreboard or box score goes through here, or the 'DEF:'+abbr
+     key never matches the rostered defense and a FINAL game reads "yet to
+     play" with no points (Tj, 2026-11-30: Washington D/ST). Same rule for the
+     schedule badges, which key on the rostered player's own `nfl`. */
+  var TEAM_FIX = { WSH: 'WAS', JAC: 'JAX', LA: 'LAR', OAK: 'LV', SD: 'LAC', STL: 'LAR' };
+  function teamAbbr(a) {
+    var u = String(a || '').toUpperCase();
+    return TEAM_FIX[u] || String(a || '');
+  }
   function normName(s) {
     var k = String(s || '');
     var v = normMemo[k];
@@ -227,7 +238,7 @@
         var cs = comp.competitors || [], teams = [];
         for (k = 0; k < cs.length; k++) {
           teams.push({
-            abbr: cs[k].team ? cs[k].team.abbreviation : '',
+            abbr: cs[k].team ? teamAbbr(cs[k].team.abbreviation) : '',
             score: num(cs[k].score),
             homeAway: cs[k].homeAway || ''
           });
@@ -507,7 +518,7 @@
       }
 
       for (i = 0; i < blocks.length; i++) {
-        var abbr = (blocks[i].team && blocks[i].team.abbreviation) ? blocks[i].team.abbreviation : '';
+        var abbr = (blocks[i].team && blocks[i].team.abbreviation) ? teamAbbr(blocks[i].team.abbreviation) : '';
         if (abbr && abbrs.indexOf(abbr) < 0) abbrs.push(abbr);
         agg(abbr);
         var groups = blocks[i].statistics || [];
@@ -582,7 +593,7 @@
       if (hdr && hdr.competitors) {
         for (i = 0; i < hdr.competitors.length; i++) {
           var c = hdr.competitors[i];
-          var ab = c.team ? c.team.abbreviation : '';
+          var ab = c.team ? teamAbbr(c.team.abbreviation) : '';
           if (ab) {
             res.teamScore[ab] = num(c.score); res.flags.scoresFound = true;
             if (c.team.id !== undefined) idToAbbr[String(c.team.id)] = ab;
@@ -704,7 +715,7 @@
 
   var API = { BASE: BASE, weekGames: weekGames, gameStats: gameStats,
               pool: pool, currentWeek: currentWeek,
-              dstLine: dstLine, normName: normName, _httpGet: httpGet,
+              dstLine: dstLine, normName: normName, teamAbbr: teamAbbr, _httpGet: httpGet,
               _httpGetH: httpGetH, _httpPost: httpPost };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   API._kickerName = kickerName;
