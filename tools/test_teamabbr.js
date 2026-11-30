@@ -48,6 +48,35 @@ Espn.weekGames(2026, 12, 2).then(function (games) {
   var pts = root.Scoring.score(Espn.dstLine(r.teamAgg.WAS)).total;
   /* 4 sacks 8 + 1 INT 2 + 1 FR(ARI lost 1) 2 + PA 10 -> 4 pts bracket */
   ok(pts > 0, 'a final Washington D/ST game produces points (got ' + pts + ')');
+  return null;
+}).then(function () {
+  /* the stored week: "synced, final" is never fetched again, so the fix alone
+     would leave this week's Washington D/ST at nothing until a manual sync */
+  var vm = require('vm'), A = path.join(__dirname, '..', 'app', 'assets');
+  var disk = {};
+  var native = { load: function (k) { return Object.prototype.hasOwnProperty.call(disk, k) ? disk[k] : null; },
+                 save: function (k, s) { disk[k] = s; return true; }, backupAuto: function () { return true; } };
+  function boot() {
+    var sb = { console: console, window: null, Date: Date, Math: Math, JSON: JSON, Native: native,
+               setTimeout: setTimeout, clearTimeout: clearTimeout };
+    sb.window = sb; vm.createContext(sb);
+    ['version.js', 'seed.js', 'players.js', 'scoring.js', 'names.js', 'espn.js', 'store.js'].forEach(function (f) {
+      vm.runInContext(fs.readFileSync(path.join(A, f), 'utf8'), sb, { filename: f });
+    });
+    return sb;
+  }
+  var sb = boot();
+  var S = sb.Store.init(sb.SEED);
+  var cw = String(S.settings.currentWeek || 1);
+  S.weekMeta[cw] = S.weekMeta[cw] || {};
+  S.weekMeta[cw].synced = true; S.weekMeta[cw].allFinal = true;
+  delete S.settings.abbrFix1;                  /* a save written before the fix */
+  sb.Store.save();
+  sb = boot(); S = sb.Store.init(sb.SEED);
+  ok(!S.weekMeta[cw].synced, 'a current week stored synced+final is reopened once, so the closing sync re-reads Washington');
+  S.weekMeta[cw].synced = true; sb.Store.save();
+  sb = boot(); S = sb.Store.init(sb.SEED);
+  ok(S.weekMeta[cw].synced === true, 'and only once: the next launch leaves a re-synced week alone');
   console.log(fails ? '\n' + fails + ' FAILED' : '\nall teamabbr tests passed');
   process.exit(fails ? 1 : 0);
 });
