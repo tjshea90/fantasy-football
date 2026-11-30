@@ -130,3 +130,4 @@ AGENTS.md
 releases/FFTracker-v9.7.apk
 releases/FFTracker-v9.8.apk
 releases/FFTracker-v10.0.apk
+tools/prewarm.sh
